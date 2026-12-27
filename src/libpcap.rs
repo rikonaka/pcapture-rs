@@ -211,7 +211,7 @@ impl Libpcap {
         nonblock: bool,
         filter: Option<String>,
     ) -> Result<Self, PcaptureError> {
-        let mut errbuf = [0i8; ffi::PCAP_ERRBUF_SIZE as usize];
+        let mut errbuf = [0u8; ffi::PCAP_ERRBUF_SIZE as usize];
         let mut net: ffi::bpf_u_int32 = 0;
         let mut mask: ffi::bpf_u_int32 = 0;
 
@@ -461,7 +461,7 @@ impl Libpcap {
         }
     }
     pub(crate) fn devices() -> Result<Vec<Device>, PcaptureError> {
-        let mut errbuf = [0i8; ffi::PCAP_ERRBUF_SIZE as usize];
+        let mut errbuf = [0u8; ffi::PCAP_ERRBUF_SIZE as usize];
         let mut alldevs: *mut ffi::pcap_if_t = std::ptr::null_mut();
 
         let findalldevs_result =

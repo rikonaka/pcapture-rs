@@ -1,4 +1,5 @@
 use pcapture::Capture;
+#[cfg(windows)]
 use pcapture::Device;
 use pcapture::PcapByteOrder;
 use pcapture::fs::pcapng::PcapNg; // for read pcapng file

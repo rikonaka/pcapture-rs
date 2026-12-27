@@ -1,6 +1,6 @@
 [package]
 name = "pcapture"
-version = "0.3.27"
+version = "0.3.28"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "A Rust Library about Traffic Capture"
@@ -23,8 +23,7 @@ serde = { version = "1.0.228", features = ["derive"] }
 bitcode = { version = "0.6.9", features = ["serde"] }
 
 [features]
-default = []
-dev = ["pcapng", "libpnet"]
+default = ["pcapng", "libpcap"]
 pcapng = []
 pcap = []
 libpnet = []
