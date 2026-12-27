@@ -1,10 +1,9 @@
 [package]
 name = "pcapture"
-version = "0.3.28"
+version = "0.3.29"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "A Rust Library about Traffic Capture"
-homepage = "https://github.com/rikonaka/pcapture-rs"
 documentation = "https://docs.rs/pcapture"
 repository = "https://github.com/rikonaka/pcapture-rs"
 readme = "README.md"
