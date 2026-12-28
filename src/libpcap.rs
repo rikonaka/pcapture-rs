@@ -211,6 +211,11 @@ impl Libpcap {
         nonblock: bool,
         filter: Option<String>,
     ) -> Result<Self, PcaptureError> {
+        // On the x86 platform, this will be parsed as an i8 structure,
+        // but on the Arm platform, it will be changed to a u8.
+        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        let mut errbuf = [0i8; ffi::PCAP_ERRBUF_SIZE as usize];
+        #[cfg(any(target_arch = "arm", target_arch = "aarch64"))]
         let mut errbuf = [0u8; ffi::PCAP_ERRBUF_SIZE as usize];
         let mut net: ffi::bpf_u_int32 = 0;
         let mut mask: ffi::bpf_u_int32 = 0;
@@ -461,6 +466,9 @@ impl Libpcap {
         }
     }
     pub(crate) fn devices() -> Result<Vec<Device>, PcaptureError> {
+        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+        let mut errbuf = [0i8; ffi::PCAP_ERRBUF_SIZE as usize];
+        #[cfg(any(target_arch = "arm", target_arch = "aarch64"))]
         let mut errbuf = [0u8; ffi::PCAP_ERRBUF_SIZE as usize];
         let mut alldevs: *mut ffi::pcap_if_t = std::ptr::null_mut();
 
